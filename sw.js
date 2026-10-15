@@ -9,7 +9,7 @@
 //
 // CACHE_VERSION must be bumped on any meaningful app-shell file change.
 const CACHE_PREFIX = "rpg-app-";
-const CACHE_VERSION = "v221";
+const CACHE_VERSION = "v231";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const PRECACHE_URLS = [
@@ -27,6 +27,7 @@ const PRECACHE_URLS = [
   "css/plan-modal.css",
   "css/panel-navigation.css",
   "css/daily-checkin.css",
+  "css/quest-radar.css",
   "assets/bosses/procrastination-v2-base.png",
   "assets/bosses/procrastination-v2-left.png",
   "assets/bosses/procrastination-v2-right.png",
@@ -70,6 +71,7 @@ const PRECACHE_URLS = [
   "js/terminal-caret.js",
   "js/attribute-icons.js",
   "js/plan-modal.js",
+  "js/quest-radar.js",
   "js/panel-navigation.js",
   "js/sw-register.js",
   "js/app-version.js",

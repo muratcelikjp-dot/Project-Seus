@@ -1,0 +1,53 @@
+.quest-board-shell{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+.quest-board-shell>.daily-hud,.quest-board-shell>.banner,.quest-board-shell>.stats-row,.quest-board-shell>.sec-bar,.quest-board-shell>.mission-section-head,.quest-board-shell>.quest-actions,.quest-board-shell>.main-quest-slot,.quest-board-shell>.goal-suggestions,.quest-board-shell>.boss-mission-slot,.quest-board-shell>.filters,.quest-board-shell>.qlist,.quest-board-shell>.all-done,.quest-board-shell>#day-report-banner{display:none!important}
+.quest-board-shell>.lvlup{position:fixed;z-index:30;top:72px;left:50%;width:min(398px,calc(100% - 32px));transform:translateX(-50%);border:0;border-radius:6px;background:#102032;box-shadow:0 15px 30px rgba(0,0,0,.4)}
+.quest-board-shell::after,.quest-board-shell .mission-header::before,.quest-board-shell .mission-header::after{display:none}
+.quest-board-shell .mission-back,.quest-board-shell .status-pill{border:0;background:transparent;box-shadow:none}
+body[data-panel="quests"] #app-version-badge{border:0!important;background:transparent!important;box-shadow:none!important}
+.radar-screen{--radar-card-width:140px;position:relative;display:flex;flex:1;min-height:0;flex-direction:column;padding-top:10px}
+.radar-status{display:flex;justify-content:space-between;gap:10px;padding:4px 2px 12px;color:#88a6b8;font-size:11px}
+.radar-status span:last-child{color:#b5d8e4}
+.radar-map{position:relative;flex:1;min-height:430px;overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;background:transparent;box-shadow:none}
+.radar-map::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 38%,rgba(3,12,25,.23));z-index:1}
+.radar-items{position:relative;min-height:100%;height:100%;isolation:isolate}
+.radar-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#6c91a7;font-size:13px;pointer-events:none}
+.radar-empty i{font-size:42px;color:#568b9c;opacity:.5}
+.radar-empty[hidden]{display:none}
+.radar-quest{--attr:#7bd7dc;position:absolute;left:var(--left);top:var(--y);display:flex;align-items:center;width:var(--radar-card-width);min-height:70px;gap:8px;filter:drop-shadow(0 8px 15px rgba(0,0,0,.3));animation:radarAppear .36s cubic-bezier(.2,.8,.2,1) both}
+.radar-quest::before{display:none}
+.radar-quest-body{min-width:0;flex:1;min-height:67px;padding:9px 7px 8px 10px;border:0;border-radius:0;background:transparent;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:center;gap:5px;transition:opacity .35s,background .35s}
+.radar-quest-body:active{cursor:grabbing}
+.radar-quest-label{color:#dbeef4;font-size:11px;font-weight:650;line-height:1.2;overflow-wrap:anywhere}
+.radar-quest-attr{color:var(--attr);font-size:8px;text-transform:uppercase}
+.radar-quest.is-done .radar-quest-body{opacity:.36;cursor:default;touch-action:auto}
+.radar-quest.is-dragging{z-index:8;animation:none;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+.radar-gauge{--progress-deg:0deg;flex:none;position:relative;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--attr);touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;place-items:center}
+.radar-gauge::before{content:"";position:absolute;inset:1px;border-radius:50%;background:conic-gradient(var(--attr) var(--progress-deg),color-mix(in srgb,var(--attr) 16%,#111d2c) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.radar-gauge::after{content:"";position:absolute;inset:9px;border:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 305deg,color-mix(in srgb,var(--attr) 28%,transparent) 347deg,var(--attr) 360deg);opacity:.48}
+.radar-gauge i{font-size:17px;position:relative;z-index:1}
+.radar-gauge.is-charging{transform:scale(1.08);filter:drop-shadow(0 0 9px var(--attr))}
+.radar-quest.is-done .radar-gauge{cursor:default;opacity:.8}
+.radar-quest.is-done .radar-gauge::after{opacity:1;animation:radarSpin 3.2s linear infinite}
+.radar-gauge:focus-visible,.radar-new-quest:focus-visible,.radar-category:focus-visible,.radar-activity:focus-visible{outline:2px solid white;outline-offset:3px}
+.radar-dock{position:relative;display:flex;justify-content:center;min-height:91px;padding:19px 0 calc(13px + env(safe-area-inset-bottom,0px));z-index:10}
+.radar-new-quest{height:52px;min-width:178px;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:0;background:transparent;color:#e5fbf8;font-size:14px;font-weight:650;box-shadow:none;cursor:pointer}
+.radar-new-quest i{font-size:20px;transition:transform .25s}
+.radar-new-quest[aria-expanded="true"] i{transform:rotate(45deg)}
+.radar-category-menu{position:absolute;left:50%;bottom:78px;width:min(310px,100%);height:177px;transform:translateX(-50%);pointer-events:none}
+.radar-category-menu[hidden],.radar-activity-menu[hidden]{display:none}
+.radar-category-menu::before{display:none}
+.radar-category{--attr:#7bd7dc;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:78px;height:78px;border:0;border-radius:0;background:transparent;color:var(--attr);font-size:10px;font-weight:600;cursor:pointer;pointer-events:auto;box-shadow:none;text-shadow:0 2px 12px #020b16;animation:radarFan .3s cubic-bezier(.2,.8,.2,1) both}
+.radar-category i{font-size:23px}
+.radar-category:nth-child(1){left:0;bottom:0}.radar-category:nth-child(2){left:24%;top:0;animation-delay:.04s}.radar-category:nth-child(3){right:24%;top:0;animation-delay:.08s}.radar-category:nth-child(4){right:0;bottom:0;animation-delay:.12s}
+.radar-activity-menu{position:absolute;z-index:12;left:0;right:0;bottom:91px;padding:16px 12px;border:0;border-radius:0;background:rgba(5,16,28,.94);box-shadow:0 12px 35px rgba(0,0,0,.18);animation:radarAppear .25s ease-out both}
+.radar-activity-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--attr);font-size:12px;font-weight:650}
+.radar-activity-close{width:28px;height:28px;border:0;background:transparent;color:#b7cbd4;cursor:pointer;font-size:18px}
+.radar-activity-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.radar-activity{min-height:44px;padding:9px;border:0;border-radius:0;background:transparent;color:#d6edf2;font-size:12px;text-align:left;cursor:pointer;transition:color .18s,background .18s}
+.radar-activity:hover,.radar-activity:focus-visible{background:rgba(156,206,215,.06);color:var(--attr)}
+.radar-activity:active,.radar-category:active{transform:scale(.95)}
+@keyframes radarAppear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes radarFan{from{opacity:0;transform:translateY(22px) scale(.72)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+@media(max-width:350px){.radar-screen{--radar-card-width:128px}.radar-category{width:70px;height:70px;font-size:9px}.radar-category-menu{height:158px}.radar-category:nth-child(2){left:23%}.radar-category:nth-child(3){right:23%}}
+@media(prefers-reduced-motion:reduce){.radar-quest,.radar-category,.radar-activity-menu{animation:none}.radar-quest.is-done .radar-gauge::after{animation:none}}

@@ -238,7 +238,34 @@ body.modal-active{overflow:hidden}.modal-overlay{z-index:45;padding-top:calc(12p
 .proof-overlay{position:fixed;inset:0;z-index:52;display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px);background:rgba(2,7,19,.78);opacity:0;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .22s}.proof-overlay.open{opacity:1;pointer-events:auto}.proof-sheet{width:min(430px,100%);padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));border:1px solid rgba(139,92,246,.3);border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,rgba(13,38,64,.99),rgba(2,7,19,.998));box-shadow:0 -22px 70px rgba(0,0,0,.5),0 0 28px rgba(139,92,246,.08);transform:translateY(calc(100% + 18px));transition:transform .3s cubic-bezier(.2,.78,.2,1)}.proof-overlay.open .proof-sheet{transform:translateY(0)}.proof-grip{width:38px;height:3px;margin:0 auto 12px;border-radius:3px;background:rgba(141,239,255,.2)}.proof-header{display:grid;grid-template-columns:38px minmax(0,1fr) 34px;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(141,239,255,.12)}.proof-emblem{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(139,92,246,.38);border-radius:7px;background:rgba(139,92,246,.08);color:#b8a4ff}.proof-emblem i{font-size:18px;filter:drop-shadow(0 0 5px rgba(139,92,246,.4))}.proof-kicker{color:#b8a4ff;font-size:8px;text-transform:uppercase;letter-spacing:.15em}.proof-title{margin-top:3px;color:var(--abyss-text);font-size:17px;font-weight:650}.proof-close{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(141,239,255,.15);border-radius:6px;background:rgba(2,7,19,.35);color:var(--abyss-muted);cursor:pointer}.proof-quest{margin-top:12px;padding:9px 10px;border-left:2px solid #b8a4ff;background:rgba(139,92,246,.045);overflow:hidden;color:var(--abyss-soft);font-size:10px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}.proof-field{margin-top:12px}.proof-field label{display:block;margin-bottom:6px;color:var(--abyss-soft);font-size:8px;text-transform:uppercase;letter-spacing:.1em}.proof-note{width:100%;min-height:104px;resize:none;padding:11px;border:1px solid rgba(141,239,255,.2);border-radius:7px;outline:0;background:rgba(2,7,19,.64);color:#dff7fc;font:500 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;caret-color:#b8a4ff}.proof-note:focus{border-color:rgba(184,164,255,.62);box-shadow:0 0 0 2px rgba(139,92,246,.06)}.proof-note::placeholder{color:rgba(111,142,163,.65)}.proof-field-meta{display:flex;justify-content:space-between;gap:10px;min-height:18px;margin-top:5px;color:var(--abyss-muted);font-size:7px;letter-spacing:.06em}.proof-status.error{color:var(--abyss-coral)}.proof-actions{display:grid;grid-template-columns:.8fr 1.4fr;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid rgba(141,239,255,.1)}.proof-actions button{min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;font-size:8px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;cursor:pointer}.proof-remove{border:1px solid rgba(255,92,122,.2);background:rgba(255,92,122,.04);color:var(--abyss-coral)}.proof-remove[hidden]{display:none}.proof-remove[hidden]+.proof-save{grid-column:1/-1}.proof-save{border:1px solid rgba(184,164,255,.48);background:linear-gradient(90deg,rgba(139,92,246,.8),rgba(47,157,255,.82));color:#f3f0ff}
 @media(max-width:350px){.quest-board-shell{padding-left:12px;padding-right:12px}.mission-heading h1{font-size:19px}.status-pill{padding-left:7px;padding-right:7px}.fb{height:42px;min-height:42px}.fb span,.fb.on span{display:none}.quest-actions{grid-template-columns:1fr}.operation-meta{font-size:7px}.mission-section-count{display:none}.completed-visibility{padding-left:7px;padding-right:7px}.boss-mission-card{padding:11px}.boss-mission-clock strong{font-size:11px}.boss-mission-effects{grid-template-columns:1fr}.boss-mission-actions{grid-template-columns:1fr 1.45fr}.quest-forge{padding-left:12px;padding-right:12px}.forge-header{grid-template-columns:38px minmax(0,1fr) 34px;gap:9px}.forge-emblem{width:38px;height:38px}.forge-title{font-size:17px}.quest-forge .do{height:58px}.quest-forge .co{height:44px;padding-left:7px;padding-right:7px}.quest-forge .co>span{font-size:7px}.forge-section{margin-top:12px}.forge-output{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.main-clear-feedback.show{animation:none!important;opacity:1;visibility:visible}.qc.main-clearing{animation:none!important}}
+/* Keep daily actions readable while retaining the shared RPG palette. */
+.mission-kicker,.mission-section-kicker,.mission-section-count{display:none}
+.daily-hud{padding:14px 16px;border:0;border-bottom:1px solid rgba(141,239,255,.14);border-radius:0;background:transparent;box-shadow:none}
+.operation-meta>span:last-child{display:none}
+.daily-state{margin-top:10px;padding-top:10px}
+.daily-state:has(.daily-state-option:disabled) .daily-state-options,.daily-state:has(.daily-state-option:disabled) .daily-load{display:none}
+.daily-state-head{margin-bottom:0}
+.mission-section-head{margin-top:20px;padding-top:0}
+.quest-actions{display:flex;gap:10px;padding-top:8px;padding-bottom:14px}
+.quest-actions .add-btn{margin:0;min-height:44px;flex:1;font-size:12px;letter-spacing:0;text-transform:none}
+.quest-actions .secondary-action{border:0;background:transparent;box-shadow:none}
+.goal-suggestions{background:transparent;box-shadow:none;border:0;border-bottom:1px solid rgba(141,239,255,.14);border-radius:0;padding:10px 0;margin-bottom:12px}
+.suggestions-disclosure summary{cursor:pointer;min-height:40px;list-style:none;margin:0;gap:10px}
+.suggestions-disclosure summary::-webkit-details-marker{display:none}
+.suggestions-disclosure summary::after{content:'+';font-size:20px;color:var(--abyss-soft)}
+.suggestions-disclosure[open] summary::after{content:'-'}
+.suggestions-disclosure .goal-suggestion-list{margin-top:10px}
+.goal-suggestion-kicker,.goal-suggestion-count{font-size:11px;letter-spacing:0;text-transform:none}
+.quest-forge .forge-kicker,.quest-forge .forge-line-id,.quest-forge .forge-output-kicker{display:none}
+.quest-forge .forge-label{font-size:12px;letter-spacing:0;text-transform:none}
+.quest-forge .forge-section{border:0;background:transparent;box-shadow:none;padding:12px 0}
+.quest-forge .forge-output{border:0;border-top:1px solid rgba(141,239,255,.14);border-radius:0;background:transparent;box-shadow:none}
+.quest-forge .forge-output-xp{display:flex;align-items:center;gap:12px}
+.quest-forge .forge-output-xp small{margin:0}
+.quest-forge .co span,.quest-forge .do strong{font-size:11px;letter-spacing:0}
+.quest-forge .m-ok,.quest-forge .m-cancel{font-size:12px;letter-spacing:0;text-transform:none}
 </style>
+<link rel="stylesheet" href="css/quest-radar.css">
 </head>
 <body data-panel="quests">
 <div id="global-error-banner" style="display:none;position:fixed;top:0;left:0;right:0;background:#5a1010;color:#ffdede;padding:12px 14px;font-family:monospace;font-size:11px;z-index:99999;max-height:40vh;overflow-y:auto;white-space:pre-wrap;border-bottom:2px solid #ff4444"></div>
@@ -269,9 +296,21 @@ window.addEventListener('error', function(e){
       </div>
     </div>
   </header>
+  <section class="radar-screen" aria-label="Quest map">
+    <div class="radar-status"><span id="radar-date"></span><span id="radar-count">0 / 0 complete</span></div>
+    <div class="radar-map" id="radar-map" aria-label="Drag quests to arrange them on the map">
+      <div class="radar-empty" id="radar-empty"><i class="ti ti-radar" aria-hidden="true"></i><span>Your map is clear</span></div>
+      <div class="radar-items" id="radar-items"></div>
+    </div>
+    <div class="radar-activity-menu" id="radar-activity-menu" hidden></div>
+    <div class="radar-dock">
+      <div class="radar-category-menu" id="radar-category-menu" aria-label="Quest attributes" hidden></div>
+      <button class="radar-new-quest" id="radar-new-quest" type="button" aria-expanded="false" aria-controls="radar-category-menu"><i class="ti ti-plus" aria-hidden="true"></i><span>New Quest</span></button>
+    </div>
+  </section>
   <section class="daily-hud">
     <div class="hud-top">
-      <div class="hud-title"><i class="ti ti-activity-heartbeat"></i><span>Daily deployment</span></div>
+      <div class="hud-title"><i class="ti ti-activity-heartbeat"></i><span>Today</span></div>
       <div class="operation-count"><strong id="mission-s-done">0</strong><span id="mission-prog">/ 0 cleared</span></div>
     </div>
     <div class="mission-progress"><div class="mission-progress-fill" id="mission-progress-fill"></div></div>
@@ -329,7 +368,7 @@ window.addEventListener('error', function(e){
   <div class="mission-section-head">
     <div>
       <div class="mission-section-kicker"><i class="ti ti-target-arrow"></i>Today's missions</div>
-      <div class="mission-section-title">Mission Queue</div>
+      <div class="mission-section-title">Your quests</div>
     </div>
     <div class="mission-section-tools">
       <div class="mission-section-count">Active channels</div>
@@ -339,21 +378,27 @@ window.addEventListener('error', function(e){
       </button>
     </div>
   </div>
+  <div class="quest-actions">
+    <button class="add-btn primary-action" onclick="openModal()"><i class="ti ti-plus"></i> New quest</button>
+    <button class="add-btn secondary-action" onclick="PlanModal.open()"><i class="ti ti-calendar-event"></i> Plan tomorrow</button>
+  </div>
   <section class="main-quest-slot" id="main-quest-slot" hidden>
     <div class="main-quest-mark"><i class="ti ti-crown" id="main-quest-icon" aria-hidden="true"></i></div>
     <div class="main-quest-body"><div class="main-quest-kicker">Today's Main Quest</div><div class="main-quest-title" id="main-quest-title">Not assigned</div><div class="main-quest-state" id="main-quest-state">Select your priority</div><div class="main-quest-effect" id="main-quest-effect" hidden><i class="ti ti-bolt" aria-hidden="true"></i><span>Momentum / next Side Quest +10% XP</span></div></div>
     <button class="main-quest-select" id="main-quest-select" type="button" onclick="openMainQuestPicker()">Select</button>
   </section>
   <section class="goal-suggestions" id="goal-suggestions" aria-labelledby="goal-suggestion-title" hidden>
-    <div class="goal-suggestion-head">
-      <div class="goal-suggestion-kicker" id="goal-suggestion-title"><i class="ti ti-route" aria-hidden="true"></i>Directive suggestions</div>
+    <details class="suggestions-disclosure">
+    <summary class="goal-suggestion-head">
+      <div class="goal-suggestion-kicker" id="goal-suggestion-title"><i class="ti ti-route" aria-hidden="true"></i>Suggested quests</div>
       <div class="goal-suggestion-count" id="goal-suggestion-count">0 selected</div>
-    </div>
+    </summary>
     <div class="goal-suggestion-list" id="goal-suggestion-list"></div>
     <div class="goal-suggestion-actions">
       <button class="goal-suggestion-dismiss" type="button" onclick="dismissGoalSuggestions()">Dismiss</button>
-      <button class="goal-suggestion-accept" id="goal-suggestion-accept" type="button" onclick="acceptGoalSuggestions()">Deploy selected</button>
+      <button class="goal-suggestion-accept" id="goal-suggestion-accept" type="button" onclick="acceptGoalSuggestions()">Add selected</button>
     </div>
+    </details>
   </section>
   <div class="boss-mission-slot" id="boss-mission-slot"></div>
   <div class="filters" id="filters"></div>
@@ -364,10 +409,6 @@ window.addEventListener('error', function(e){
     <div class="ad-sub">Rest, warrior. A new seal awaits tomorrow.</div>
   </div>
   <div id="day-report-banner"></div>
-  <div class="quest-actions">
-    <button class="add-btn primary-action" onclick="openModal()"><i class="ti ti-plus"></i> New quest</button>
-    <button class="add-btn secondary-action" onclick="PlanModal.open()"><i class="ti ti-calendar-event"></i> Plan tomorrow</button>
-  </div>
 </div>
 
 <dialog class="main-picker" id="main-picker" onclick="backgroundCloseMainQuestPicker(event)">
@@ -404,16 +445,16 @@ window.addEventListener('error', function(e){
     <div class="forge-grip" aria-hidden="true"></div>
     <header class="forge-header">
       <div class="forge-emblem"><i class="ti ti-target-arrow"></i></div>
-      <div><div class="forge-kicker">Mission Forge</div><div class="forge-title" id="forge-title">Deploy New Quest</div></div>
+      <div><div class="forge-kicker">Mission Forge</div><div class="forge-title" id="forge-title">New quest</div></div>
       <button class="forge-close" type="button" onclick="closeModal()" aria-label="Close quest creator"><i class="ti ti-x"></i></button>
     </header>
     <section class="forge-section">
-      <div class="forge-section-head"><span class="forge-step">01</span><label class="forge-label" for="qin">Mission Directive</label><span class="forge-section-note">Required</span></div>
+      <div class="forge-section-head"><label class="forge-label" for="qin">What will you do?</label></div>
       <div class="forge-input-shell" id="quest-input-shell"><i class="ti ti-code"></i><span class="forge-terminal-prefix" aria-hidden="true">&gt;</span><input class="m-input" id="qin" placeholder="ENTER_QUEST_DIRECTIVE" autocomplete="off" oninput="clearForgeError()"/><span class="forge-block-caret" aria-hidden="true"></span><b class="forge-line-id">Q.01</b></div>
       <div class="forge-input-error" id="quest-input-error">Enter a mission directive before deployment.</div>
     </section>
     <section class="forge-section">
-      <div class="forge-section-head"><span class="forge-step">02</span><div class="forge-label">Threat Level</div><span class="forge-section-note">XP / Credit yield</span></div>
+      <div class="forge-section-head"><div class="forge-label">Difficulty</div></div>
       <div class="dg">
         <button class="do se" type="button" data-d="easy" onclick="selD(this)"><i class="ti ti-feather"></i><strong>Easy</strong><span data-yield></span></button>
         <button class="do" type="button" data-d="normal" onclick="selD(this)"><i class="ti ti-bolt"></i><strong>Normal</strong><span data-yield></span></button>
@@ -421,7 +462,7 @@ window.addEventListener('error', function(e){
       </div>
     </section>
     <section class="forge-section">
-      <div class="forge-section-head"><span class="forge-step">03</span><div class="forge-label">Attribute Channel</div><span class="forge-section-note">Growth target</span></div>
+      <div class="forge-section-head"><div class="forge-label">Attribute</div></div>
       <div class="cg" id="catg"></div>
     </section>
     <div class="forge-output" id="forge-output">
@@ -431,7 +472,7 @@ window.addEventListener('error', function(e){
     </div>
     <div class="m-acts">
       <button class="m-cancel" type="button" onclick="closeModal()">Cancel</button>
-      <button class="m-ok" id="forge-deploy" type="button" onclick="addQ()"><i class="ti ti-rocket"></i><span>Deploy Quest</span></button>
+      <button class="m-ok" id="forge-deploy" type="button" onclick="addQ()"><i class="ti ti-plus"></i><span>Add quest</span></button>
     </div>
   </div>
 </div>
@@ -1090,6 +1131,7 @@ function renderQuests(){
   document.getElementById('mission-prog').textContent='/ '+tasks.length+' cleared';
   document.getElementById('mission-progress-fill').style.width=(tasks.length?Math.round((done/tasks.length)*100):0)+'%';
   document.getElementById('all-done').style.display=(left===0&&tasks.length>0)?'block':'none';
+  if(window.QuestRadar) QuestRadar.render();
 }
 function vibrate(pattern){
   if(navigator.vibrate){
@@ -1365,6 +1407,7 @@ if(new URLSearchParams(window.location.search).get('plan')==='1'){
   if(window.history&&window.history.replaceState) window.history.replaceState(null,'','quests.html');
 }
 </script>
+<script src="js/quest-radar.js"></script>
 <script src="js/daily-checkin.js"></script>
 <script src="js/panel-navigation.js"></script>
 <script src="js/sw-register.js"></script>
