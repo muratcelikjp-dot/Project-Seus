@@ -15,6 +15,40 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
 <link rel="stylesheet" href="css/index.css">
 <link rel="stylesheet" href="css/daily-checkin.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<script>
+  if (new URLSearchParams(window.location.search).has('capture')) {
+    document.documentElement.classList.add('capture-static');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-icon-animation]').forEach(function (node) {
+        node.classList.remove('is-icon-opening');
+        node.classList.add('is-icon-complete');
+        var icon = node.querySelector('.node-glyph-raster');
+        var assembly = node.querySelector('.node-icon-assembly');
+        if (icon) {
+          var iconFiles = {
+            hero: 'capture/hero-clean.png',
+            quests: 'capture/quests.png',
+            skill: 'capture/skill.png',
+            rewards: 'capture/rewards.png',
+            boss: 'capture/boss.png',
+            stats: 'capture/stats.png'
+          };
+          var key = Array.from(node.classList).find(function (name) { return name.indexOf('node-') === 0 && name !== 'node-frame'; });
+          var file = iconFiles[key ? key.replace('node-', '') : ''];
+          if (file) {
+            icon.style.background = 'url("icons/' + file + '") center / contain no-repeat';
+            icon.style.webkitMaskImage = 'none';
+            icon.style.maskImage = 'none';
+            icon.style.filter = 'drop-shadow(0 0 4px currentColor)';
+            icon.style.opacity = '1';
+          }
+        }
+        if (assembly) assembly.style.opacity = '0';
+      });
+    });
+  }
+</script>
 </head>
 <body>
 <div id="global-error-banner" style="display:none;position:fixed;top:0;left:0;right:0;background:#5a1010;color:#ffdede;padding:12px 14px;font-family:monospace;font-size:11px;z-index:99999;max-height:40vh;overflow-y:auto;white-space:pre-wrap;border-bottom:2px solid #ff4444"></div>

@@ -2818,3 +2818,38 @@ body::after{
   .birth-counter-display strong{transition:none}
   .onboarding-name-field .onboarding-input-shell:focus-within .onboarding-block-caret{animation:none;opacity:1}
 }
+html.capture-static *,
+html.capture-static *::before,
+html.capture-static *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.capture-static .node-frame-progress,
+html.capture-static .node-frame-trace {
+  opacity: 1 !important;
+  stroke-dashoffset: 0 !important;
+}
+
+html.capture-static .network-flow path,
+html.capture-static .network-impulses path,
+html.capture-static .home-energy-packet,
+html.capture-static .activation-ripple {
+  opacity: 0 !important;
+}
+
+html.capture-static .screen {
+  width: 390px !important;
+  min-width: 390px !important;
+  max-width: 390px !important;
+  height: 844px !important;
+  min-height: 844px !important;
+}
+
+html.capture-static .node-glyph-raster {
+  opacity: 1 !important;
+}
+
+html.capture-static .node-icon-assembly {
+  opacity: 0 !important;
+}
